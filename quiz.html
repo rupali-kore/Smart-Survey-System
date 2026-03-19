@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Knowledge Challenge - SmartSurvey</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        body { 
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            padding: 40px 0;
+        }
+        .quiz-container { max-width: 800px; }
+        .quiz-header {
+            background: #007cc3;
+            color: white;
+            padding: 30px;
+            border-radius: 15px 15px 0 0;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .quiz-body {
+            background: white;
+            padding: 40px;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .question-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 5px solid #007cc3;
+        }
+        
+        /* 🎨 2. Icons che colors yethun control hotat */
+        .text-success { color: #28a745 !important; } /* Green for Correct */
+        .text-danger { color: #dc3545 !important; }  /* Red for Wrong */
+        
+        .option-label {
+            display: block;
+            background: white;
+            border: 2px solid #e9ecef;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .option-label:hover {
+            background: #eef7fd;
+            border-color: #007cc3;
+            transform: translateX(5px);
+        }
+        .btn-submit {
+            background: #007cc3;
+            border: none;
+            padding: 15px;
+            font-size: 1.2rem;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+        .btn-submit:hover { background: #005a8f; transform: scale(1.02); }
+    </style>
+</head>
+<body>
+
+<div class="container quiz-container">
+    <div class="quiz-header">
+        <h2 class="mb-0"> AI Knowledge Challenge</h2>
+        <p class="mb-0 mt-2 opacity-75">Test your intelligence about Artificial Intelligence</p>
+    </div>
+
+    <div class="quiz-body">
+        <form action="/quiz_submit" method="POST">
+
+            <div class="question-box">
+                <p class="question-text">1. Who is known as the "Father of Artificial Intelligence"?</p>
+                <label class="option-label">
+                    <input type="radio" name="q1" value="John McCarthy" class="form-check-input me-2" required> John McCarthy
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q1" value="Alan Turing" class="form-check-input me-2"> Alan Turing
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q1" value="Elon Musk" class="form-check-input me-2"> Elon Musk
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q1" value="Bill Gates" class="form-check-input me-2"> Bill Gates
+                </label>
+            </div>
+
+            <div class="question-box">
+                <p class="question-text">2. Which programming language is most widely used for AI?</p>
+                <label class="option-label">
+                    <input type="radio" name="q2" value="C++" class="form-check-input me-2" required> C++
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q2" value="Java" class="form-check-input me-2"> Java
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q2" value="Python" class="form-check-input me-2"> Python
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q2" value="PHP" class="form-check-input me-2"> PHP
+                </label>
+            </div>
+
+            <div class="question-box">
+                <p class="question-text">3. What is the full form of 'NLP' in AI?</p>
+                <label class="option-label">
+                    <input type="radio" name="q3" value="Natural Language Processing" class="form-check-input me-2" required> Natural Language Processing
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q3" value="Number Line Program" class="form-check-input me-2"> Number Line Program
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q3" value="Neural Logical Protocol" class="form-check-input me-2"> Neural Logical Protocol
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q3" value="Network Layer Process" class="form-check-input me-2"> Network Layer Process
+                </label>
+            </div>
+
+            <div class="question-box">
+                <p class="question-text">4. Which of the following is an example of Narrow AI?</p>
+                <label class="option-label">
+                    <input type="radio" name="q4" value="Siri / Alexa" class="form-check-input me-2" required> Siri / Alexa
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q4" value="Humanoid Robot" class="form-check-input me-2"> Humanoid Robot
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q4" value="Self-aware Machine" class="form-check-input me-2"> Self-aware Machine
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q4" value="Super AI" class="form-check-input me-2"> Super AI
+                </label>
+            </div>
+
+            <div class="question-box">
+                <p class="question-text">5. 'Machine Learning' is a subset of which field?</p>
+                <label class="option-label">
+                    <input type="radio" name="q5" value="Web Development" class="form-check-input me-2" required> Web Development
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q5" value="Artificial Intelligence" class="form-check-input me-2"> Artificial Intelligence
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q5" value="Cloud Computing" class="form-check-input me-2"> Cloud Computing
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q5" value="Blockchain" class="form-check-input me-2"> Blockchain
+                </label>
+            </div>
+
+            <div class="question-box">
+                <p class="question-text">6. A Turing Test is used to check what?</p>
+                <label class="option-label">
+                    <input type="radio" name="q6" value="Machine speed" class="form-check-input me-2" required> Machine speed
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q6" value="A machine's intelligence" class="form-check-input me-2"> A machine's intelligence
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q6" value="Storage capacity" class="form-check-input me-2"> Storage capacity
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q6" value="Battery life" class="form-check-input me-2"> Battery life
+                </label>
+            </div>
+
+            <div class="question-box">
+                <p class="question-text">7. Which technology allows computers to "see"?</p>
+                <label class="option-label">
+                    <input type="radio" name="q7" value="Computer Vision" class="form-check-input me-2" required> Computer Vision
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q7" value="Monitor View" class="form-check-input me-2"> Monitor View
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q7" value="Digital Sight" class="form-check-input me-2"> Digital Sight
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q7" value="Optical Memory" class="form-check-input me-2"> Optical Memory
+                </label>
+            </div>
+
+            <div class="question-box">
+                <p class="question-text">8. Chatbots like ChatGPT are based on:</p>
+                <label class="option-label">
+                    <input type="radio" name="q8" value="Excel Sheets" class="form-check-input me-2" required> Excel Sheets
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q8" value="Large Language Models (LLM)" class="form-check-input me-2"> Large Language Models (LLM)
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q8" value="Static HTML" class="form-check-input me-2"> Static HTML
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q8" value="Binary Code" class="form-check-input me-2"> Binary Code
+                </label>
+            </div>
+
+            <div class="question-box">
+                <p class="question-text">9. Main goal of Deep Learning is to mimic:</p>
+                <label class="option-label">
+                    <input type="radio" name="q9" value="A Calculator" class="form-check-input me-2" required> A Calculator
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q9" value="The human brain" class="form-check-input me-2"> The human brain
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q9" value="Social Media" class="form-check-input me-2"> Social Media
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q9" value="Television" class="form-check-input me-2"> Television
+                </label>
+            </div>
+
+            <div class="question-box">
+                <p class="question-text">10. Tesla's self-driving cars use:</p>
+                <label class="option-label">
+                    <input type="radio" name="q10" value="Simple Graphics" class="form-check-input me-2" required> Simple Graphics
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q10" value="Automation & AI" class="form-check-input me-2"> Automation & AI
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q10" value="Human Remote" class="form-check-input me-2"> Human Remote
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q10" value="Steam Engine" class="form-check-input me-2"> Steam Engine
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-submit w-100 fw-bold shadow">Submit My Answers</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tools Survey - SmartSurvey</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <style>
+        body { background-color: #f4f7f9; font-family: 'Inter', sans-serif; padding: 40px 0; }
+        .survey-card { 
+            background: white; 
+            border-radius: 15px; 
+            padding: 40px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            max-width: 900px;
+            margin: auto;
+        }
+        .question-title { font-weight: 600; color: #333; margin-top: 25px; margin-bottom: 12px; display: block; }
+        .section-title { font-weight: 700; color: #007cc3; margin-top: 35px; margin-bottom: 15px; border-left: 5px solid #007cc3; padding-left: 10px; background: #eef7fd; padding-top: 5px; padding-bottom: 5px; }
+        .matrix-table th { background: #f8f9fa; text-align: center; font-size: 0.9rem; vertical-align: middle; }
+        .matrix-table td { text-align: center; vertical-align: middle; }
+        .btn-submit { background: #28a745; color: white; padding: 12px 60px; border-radius: 30px; font-weight: bold; border: none; font-size: 1.1rem; transition: 0.3s; }
+        .btn-submit:hover { background: #218838; transform: scale(1.05); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="survey-card">
+        <h2 class="fw-bold text-center text-primary">Student AI Tools Survey</h2>
+        <p class="text-center text-muted mb-4">Helping us understand the impact of AI in your academic journey.</p>
+        
+        <div class="progress mb-4" style="height: 8px;">
+            <div class="progress-bar bg-success" style="width: 100%"></div>
+        </div>
+        <hr>
+
+        <form id="surveyForm">
+            
+            <h5 class="section-title">Step 1: Personal Information</h5>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="question-title mt-0">First Name *</label>
+                    <input type="text" name="name" class="form-control" placeholder="First Name" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="question-title mt-0">Last Name *</label>
+                    <input type="text" name="last_name" class="form-control" placeholder="Last Name" required>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="question-title">Email Address *</label>
+                <input type="email" name="email" class="form-control" placeholder="example@gmail.com" required>
+            </div>
+
+            <h5 class="section-title">Step 2: Usage & Study</h5>
+            <div class="mb-4">
+                <label class="question-title">What is your current level of study? *</label>
+                <select name="study_level" class="form-select" required>
+                    <option value="" selected disabled>Please Select</option>
+                    <option value="Undergraduate">Undergraduate</option>
+                    <option value="Postgraduate">Postgraduate</option>
+                    <option value="PhD">PhD / Research</option>
+                </select>
+            </div>
+
+            <div class="mb-4">
+                <label class="question-title">Which AI tools have you used? (Select all that apply) *</label>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-check"><input class="form-check-input" type="checkbox" name="tools" value="ChatGPT"><label class="form-check-label">ChatGPT</label></div>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" name="tools" value="Gemini"><label class="form-check-label">Gemini</label></div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-check"><input class="form-check-input" type="checkbox" name="tools" value="Grammarly"><label class="form-check-label">Grammarly</label></div>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" name="tools" value="Claude"><label class="form-check-label">Claude</label></div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-check"><input class="form-check-input" type="checkbox" name="tools" value="Quillbot"><label class="form-check-label">Quillbot</label></div>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" name="tools" value="Others"><label class="form-check-label">Others</label></div>
+                    </div>
+                </div>
+            </div>
+
+            <h5 class="section-title">Step 3: Satisfaction Matrix</h5>
+            <div class="table-responsive">
+                <table class="table table-bordered matrix-table">
+                    <thead>
+                        <tr>
+                            <th>Aspect</th>
+                            <th>Very Dissatisfied</th>
+                            <th>Dissatisfied</th>
+                            <th>Neutral</th>
+                            <th>Satisfied</th>
+                            <th>Very Satisfied</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="text-start fw-bold">Ease of Use</td>
+                            <td><input type="radio" name="ease" value="1" required></td>
+                            <td><input type="radio" name="ease" value="2"></td>
+                            <td><input type="radio" name="ease" value="3"></td>
+                            <td><input type="radio" name="ease" value="4"></td>
+                            <td><input type="radio" name="ease" value="5"></td>
+                        </tr>
+                        <tr>
+                            <td class="text-start fw-bold">Accuracy</td>
+                            <td><input type="radio" name="accuracy" value="1" required></td>
+                            <td><input type="radio" name="accuracy" value="2"></td>
+                            <td><input type="radio" name="accuracy" value="3"></td>
+                            <td><input type="radio" name="accuracy" value="4"></td>
+                            <td><input type="radio" name="accuracy" value="5"></td>
+                        </tr>
+                        <tr>
+                            <td class="text-start fw-bold">Speed of Response</td>
+                            <td><input type="radio" name="speed" value="1" required></td>
+                            <td><input type="radio" name="speed" value="2"></td>
+                            <td><input type="radio" name="speed" value="3"></td>
+                            <td><input type="radio" name="speed" value="4"></td>
+                            <td><input type="radio" name="speed" value="5"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h5 class="section-title">Step 4: Final Feedback</h5>
+            <div class="mb-4">
+                <label class="question-title">Interested in using more AI tools in the future? *</label>
+                <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="future" value="Yes" required><label class="form-check-label px-2">Yes</label></div>
+                <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="future" value="No"><label class="form-check-label px-2">No</label></div>
+                <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="future" value="Maybe"><label class="form-check-label px-2">Maybe</label></div>
+            </div>
+
+            <div class="mb-4">
+                <label class="question-title">Additional comments or suggestions</label>
+                <textarea name="feedback" class="form-control" rows="4" placeholder="Your message here..."></textarea>
+            </div>
+
+            <div class="text-center mt-5">
+                <button type="button" onclick="submitSurvey()" class="btn-submit shadow">Submit Survey</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+function submitSurvey() {
+    const form = document.getElementById('surveyForm');
+    
+    // Check if form is valid before submitting
+    if(!form.checkValidity()) {
+        form.reportValidity();
+        return;
+    }
+
+    const formData = new FormData(form);
+
+    fetch('/submit', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => {
+        if (response.ok) {
+            Swal.fire({
+                title: 'Success!',
+                text: 'Your survey has been submitted successfully.',
+                icon: 'success',
+                confirmButtonColor: '#28a745',
+                confirmButtonText: 'Great!'
+            }).then(() => {
+                window.location.href = '/'; 
+            });
+        } else {
+            Swal.fire('Error!', 'Something went wrong. Please try again.', 'error');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        Swal.fire('Error!', 'Could not connect to the server.', 'error');
+    });
+}
+</script>
+
+</body>
+</html>

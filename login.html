@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Login - SmartSurvey</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+        }
+
+        .login-card {
+            background: white;
+            padding: 40px;
+            border-radius: 4px; 
+            width: 420px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        .brand-logo {
+            color: #007cc3; 
+            font-weight: 700;
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        .sub-text {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px; /* Reduced margin to accommodate alert */
+        }
+
+        .form-label {
+            color: #333;
+            font-weight: 500;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .form-control {
+            border: 1px solid #ddd;
+            border-radius: 2px;
+            padding: 10px 12px;
+            font-size: 15px;
+            color: #333;
+        }
+
+        .form-control:focus {
+            border-color: #007cc3;
+            box-shadow: none;
+        }
+
+        .btn-login {
+            background-color: #007cc3;
+            color: white;
+            border: none;
+            border-radius: 2px;
+            padding: 12px;
+            width: 100%;
+            font-weight: 500;
+            font-size: 16px;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-login:hover {
+            background-color: #005a8f;
+            color: white;
+        }
+
+        .footer-links {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+        }
+
+        .footer-links a {
+            color: #007cc3;
+            text-decoration: none;
+        }
+        
+        /* Flash Alert Styling */
+        .alert {
+            border-radius: 2px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="brand-logo">SmartSurvey</div>
+        <div class="sub-text">Final Year Project | Admin Portal</div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+        <form action="/login" method="POST">
+            <div class="mb-3">
+                <label class="form-label text-uppercase">Email or Username</label>
+                <input type="text" name="username" class="form-control" placeholder="Enter your email or username" required>
+            </div>
+            
+            <div class="mb-4">
+                <label class="form-label text-uppercase">Password</label>
+                <input type="password" name="password" class="form-control" placeholder="Enter your password" required>
+            </div>
+            
+            <button type="submit" class="btn-login shadow-sm">Log In</button>
+            
+            <div class="footer-links">
+                <a href="/forgot_password">Forgot Password?</a>
+                <span class="text-muted mx-2">|</span>
+                <a href="/">Go back to Survey</a>
+            </div>
+        </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    
+    const urlParams = new URLSearchParams(window.location.search);
+    
+    if (urlParams.has('success')) {
+        Swal.fire({
+            title: 'Successfully!',
+            text: 'Password Updated Successfully!',
+            icon: 'success',
+            confirmButtonText: 'OK',
+            confirmButtonColor: '#007cc3', 
+        }).then((result) => {
+            if (result.isConfirmed) {
+                
+                window.location.href = '/login';
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
